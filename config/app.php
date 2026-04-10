@@ -123,4 +123,18 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | CodeCanyon / remote activation bypass
+    |--------------------------------------------------------------------------
+    |
+    | Use config('app.skip_codecanyon_activation') in code — not env() — so values
+    | work after "php artisan config:cache" on production.
+    |
+    */
+
+    'skip_codecanyon_activation' => (bool) env('SKIP_CODECANYON_ACTIVATION', false),
+
+    'development_environment' => (bool) env('DEVELOPMENT_ENVIRONMENT', false),
+
 ];

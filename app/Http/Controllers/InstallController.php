@@ -303,7 +303,7 @@ class InstallController extends Controller
     {
         $config = $this->getAddonsConfig();
         $adminPanel = $config['admin_panel'] ?? [];
-        $status = ($this->is_local() || env('DEVELOPMENT_ENVIRONMENT', false) || env('SKIP_CODECANYON_ACTIVATION', false)) ? 1 : ($adminPanel['active'] ?? 0);
+        $status = ($this->is_local() || config('app.development_environment') || config('app.skip_codecanyon_activation')) ? 1 : ($adminPanel['active'] ?? 0);
         return $status == 1 ? redirect(route('admin.auth.login')) : view('installation.activation-check');
     }
 

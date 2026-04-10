@@ -4,6 +4,7 @@ namespace App\Traits;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 trait ActivationClass
@@ -95,7 +96,7 @@ trait ActivationClass
 
     public function checkActivationCache(string|null $app)
     {
-        if ($this->is_local() || is_null($app) || env('DEVELOPMENT_ENVIRONMENT', false) || env('APP_ENV') == 'demo' || env('SKIP_CODECANYON_ACTIVATION', false)) {
+        if ($this->is_local() || is_null($app) || config('app.development_environment') || env('APP_ENV') == 'demo' || config('app.skip_codecanyon_activation')) {
             return true;
         }
 
@@ -121,10 +122,8 @@ trait ActivationClass
         $config[$app] = $response;
         $configContents = "<?php return " . var_export($config, true) . ";";
         $path = base_path('config/system-addons.php');
-        if (file_put_contents($path, $configContents) === false) {
-            throw new \RuntimeException(
-                'Cannot write config/system-addons.php. Ensure the web server user can write to the config directory (e.g. chown/chmod).'
-            );
+        if (@file_put_contents($path, $configContents) === false) {
+            Log::warning('Could not write config/system-addons.php; activation state not persisted. Check config/ directory permissions.', ['path' => $path]);
         }
     }
 }
