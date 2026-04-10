@@ -198,7 +198,7 @@
                     <div class="col">
                         <a target="_blank" href="#">
                             @php($logo = business_config('business_logo','business_information'))
-                            <img width="200" src="{{asset('storage/app/public/business')}}/{{$logo->live_values}}" alt="{{ translate('logo') }}"
+                            <img width="200" src="{{asset('storage/business')}}/{{$logo->live_values}}" alt="{{ translate('logo') }}"
                                  data-holder-rendered="true"/>
                         </a>
                     </div>

@@ -23,7 +23,7 @@
                                             <img width="140" class="radius-10"
                                                  src="{{onErrorImage(
                                                         $post?->customer?->profile_image,
-                                                        asset('storage/app/public/user/profile_image').'/' . $post?->customer?->profile_image,
+                                                        asset('storage/user/profile_image').'/' . $post?->customer?->profile_image,
                                                         asset('assets/placeholder.png') ,
                                                         'user/profile_image/')}}"
                                                  alt="{{ translate('profile-image') }}">
@@ -60,7 +60,7 @@
                                             <img width="30"
                                                  src="{{onErrorImage(
                                                         $post?->sub_category?->image,
-                                                        asset('storage/app/public/category').'/' . $post?->sub_category?->image,
+                                                        asset('storage/category').'/' . $post?->sub_category?->image,
                                                         asset('assets/placeholder.png') ,
                                                         'category/')}}"
                                                  alt="{{ translate('category') }}">
@@ -156,7 +156,7 @@
                                                                 <img
                                                                     src="{{onErrorImage(
                                                                    $item?->provider?->logo,
-                                                                    asset('storage/app/public/provider/logo').'/' .$item?->provider?->logo,
+                                                                    asset('storage/provider/logo').'/' .$item?->provider?->logo,
                                                                     asset('assets/placeholder.png') ,
                                                                     'provider/logo/')}}"
                                                                     class="rounded" alt="{{translate('image')}}">
@@ -244,7 +244,7 @@
                                             <img
                                                 src="{{onErrorImage(
                                                $post?->customer?->profile_image,
-                                                asset('storage/app/public/user/profile_image').'/' .$post?->customer?->profile_image,
+                                                asset('storage/user/profile_image').'/' .$post?->customer?->profile_image,
                                                 asset('assets/placeholder.png') ,
                                                 'user/profile_image/')}}"
                                                 alt="{{translate('image')}}">
@@ -263,7 +263,7 @@
                                             <img width="30"
                                                  src="{{onErrorImage(
                                                 $post?->sub_category?->image,
-                                                asset('storage/app/public/category').'/' .$post?->sub_category?->image,
+                                                asset('storage/category').'/' .$post?->sub_category?->image,
                                                 asset('assets/placeholder.png') ,
                                                 'category/')}}"
                                                  alt="{{translate('profile image')}}">
@@ -399,7 +399,7 @@
                                         <img
                                             src="{{onErrorImage(
                                             $item?->provider?->logo,
-                                            asset('storage/app/public/provider/logo').'/' . $item?->provider?->logo,
+                                            asset('storage/provider/logo').'/' . $item?->provider?->logo,
                                             asset('assets/placeholder.png') ,
                                             'provider/logo/')}}"
                                             class="rounded" alt="{{translate('provider logo')}}">

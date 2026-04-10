@@ -122,7 +122,7 @@
                                                                            accept=".{{ implode(',.', array_column(IMAGEEXTENSION, 'key')) }}, |image/*">
                                                                     <div class="upload-file__img">
                                                                         <img class="onerror-image"
-                                                                             src="{{onErrorImage($employee->profile_image, asset('storage/app/public/employee/profile').'/' . $employee->profile_image,
+                                                                             src="{{onErrorImage($employee->profile_image, asset('storage/employee/profile').'/' . $employee->profile_image,
                                                                     asset('assets/admin-module/img/media/upload-file.png') ,'employee/profile/')}}"
                                                                              alt="{{ translate('profile_image') }}">
                                                                     </div>

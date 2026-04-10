@@ -191,7 +191,7 @@
                                                                                 <img
                                                                                     src="{{onErrorImage(
                                                                                             $bid->provider?->logo,
-                                                                                            asset('storage/app/public/provider/logo').'/' . $bid->provider?->logo,
+                                                                                            asset('storage/provider/logo').'/' . $bid->provider?->logo,
                                                                                             asset('assets/admin-module/img/placeholder.png') ,
                                                                                             'provider/logo/')}}"
                                                                                     class="rounded"
@@ -275,7 +275,7 @@
                                                                     <img width="30"
                                                                          src="{{onErrorImage(
                                                                         $post?->sub_category?->image,
-                                                                        asset('storage/app/public/category').'/' . $post?->sub_category?->image,
+                                                                        asset('storage/category').'/' . $post?->sub_category?->image,
                                                                         asset('assets/placeholder.png') ,
                                                                         'category/')}}"
                                                                          alt="{{translate('sub category')}}">
@@ -332,7 +332,7 @@
                                                                                 <img
                                                                                     src="{{onErrorImage(
                                                                                     $post?->customer?->profile_image,
-                                                                                    asset('storage/app/public/user/profile_image').'/' . $post?->customer?->profile_image,
+                                                                                    asset('storage/user/profile_image').'/' . $post?->customer?->profile_image,
                                                                                     asset('assets/placeholder.png') ,
                                                                                     'user/profile_image/')}}"
                                                                                     alt="{{translate('image')}}">
@@ -351,7 +351,7 @@
                                                                                 <img width="30"
                                                                                      src="{{onErrorImage(
                                                                                     $post?->sub_category?->image,
-                                                                                    asset('storage/app/public/category').'/' . $post?->sub_category?->image,
+                                                                                    asset('storage/category').'/' . $post?->sub_category?->image,
                                                                                     asset('assets/placeholder.png') ,
                                                                                     'category/')}}"
                                                                                      alt="{{translate('image')}}">
@@ -511,7 +511,7 @@
                                                                         <img width="173" class="radius-10"
                                                                              src="{{onErrorImage(
                                                                                     $bid?->provider?->logo,
-                                                                                    asset('storage/app/public/provider/logo').'/' . $bid?->provider?->logo,
+                                                                                    asset('storage/provider/logo').'/' . $bid?->provider?->logo,
                                                                                     asset('assets/placeholder.png') ,
                                                                                     'provider/logo/')}}"
                                                                              alt="{{translate('provider image')}}">

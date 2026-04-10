@@ -27,7 +27,7 @@ class ConfigController extends Controller
     {
         return response()->json(response_formatter(DEFAULT_200, [
             'map_api_key' => $this->google_map,
-            'image_base_url' => asset('storage/app/public'),
+            'image_base_url' => asset('storage'),
             'languages' => LANGUAGES,
             'currencies' => CURRENCIES,
             'countries' => COUNTRIES,

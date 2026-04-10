@@ -142,7 +142,7 @@
                                                         <img class="rounded"
                                                              src="{{onErrorImage(
                                                                     $item?->provider?->logo,
-                                                                    asset('storage/app/public/provider/logo').'/' . $item?->provider?->logo,
+                                                                    asset('storage/provider/logo').'/' . $item?->provider?->logo,
                                                                     asset('assets/placeholder.png') ,
                                                                     'provider/logo/')}}"
                                                              alt="{{ translate('provider-logo') }}">
@@ -264,7 +264,7 @@
                                     <img class="rounded"
                                          src="{{onErrorImage(
                                               $item?->provider?->logo,
-                                              asset('storage/app/public/provider/logo').'/' . $item?->provider?->logo,
+                                              asset('storage/provider/logo').'/' . $item?->provider?->logo,
                                               asset('assets/placeholder.png') ,
                                               'provider/logo/')}}"
                                          alt="{{ translate('provider-logo') }}">

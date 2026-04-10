@@ -405,7 +405,7 @@
                                                         <div class="d-flex gap-2 align-items-center">
                                                             <img width="70" src="{{onErrorImage(
                                                                     $gateway['gateway_image'],
-                                                                    asset('storage/app/public/payment_modules/gateway_image').'/' . $gateway['gateway_image'],
+                                                                    asset('storage/payment_modules/gateway_image').'/' . $gateway['gateway_image'],
                                                                     asset('assets/admin-module/img/placeholder.png') ,
                                                                     'payment_modules/gateway_image/')}}" alt="{{translate('gateway image')}}">
                                                             <div>{{ $gateway['label'] }}</div>

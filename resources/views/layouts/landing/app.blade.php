@@ -12,7 +12,7 @@
     <title>@yield('title')</title>
 
     <meta property="og:image"
-          content="{{asset('storage/app/public/landing-page/meta')}}/{{bs_data($settings,'meta_image', 1,true)}}"/>
+          content="{{asset('storage/landing-page/meta')}}/{{bs_data($settings,'meta_image', 1,true)}}"/>
     <meta property="og:title" content="{{bs_data($settings,'meta_title', 1,true)}}"/>
     <meta property="og:description" content="{{bs_data($settings,'meta_description', 1,true)}}">
 
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{{asset('assets/admin-module')}}/css/toastr.css">
 
     <link rel="shortcut icon"
-          href="{{asset('storage/app/public/business')}}/{{bs_data($settings,'business_favicon', 1)}}"
+          href="{{asset('storage/business')}}/{{bs_data($settings,'business_favicon', 1)}}"
           type="image/x-icon"/>
 
     <style>

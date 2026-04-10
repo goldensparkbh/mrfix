@@ -249,7 +249,7 @@
                                                                             <img class="rounded"
                                                                                  src="{{onErrorImage(
                                                                                             $bid->provider?->logo,
-                                                                                            asset('storage/app/public/provider/logo').'/' . $bid->provider?->logo,
+                                                                                            asset('storage/provider/logo').'/' . $bid->provider?->logo,
                                                                                             asset('assets/admin-module/img/placeholder.png') ,
                                                                                             'provider/logo/')}}"
                                                                                  alt="{{ translate('logo') }}">
@@ -360,7 +360,7 @@
                                                                 <img width="173" class="radius-10"
                                                                      src="{{onErrorImage(
                                                                             $bid?->provider?->logo,
-                                                                            asset('storage/app/public/provider/logo').'/' . $bid?->provider?->logo,
+                                                                            asset('storage/provider/logo').'/' . $bid?->provider?->logo,
                                                                             asset('assets/placeholder.png') ,
                                                                             'provider/logo/')}}"
                                                                      alt="{{ translate('provider-logo') }}">

@@ -150,7 +150,7 @@
 <div class="box">
     <div class="top-wrap-box">
         @php( $logo = business_config('business_logo', 'business_information'))
-        <img src="{{asset('storage/app/public/business').'/' . $logo->live_values}}" alt="{{translate('Logo')}}"
+        <img src="{{asset('storage/business').'/' . $logo->live_values}}" alt="{{translate('Logo')}}"
              width="140"/>
 
         <h3 style="margin-top: 20px">{{translate('Welcome to')}} {{(business_config('business_name', 'business_information'))->live_values}}

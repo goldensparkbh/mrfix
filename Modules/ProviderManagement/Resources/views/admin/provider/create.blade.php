@@ -96,7 +96,7 @@
                                                 <div class="upload-file__img">
                                                     <img
                                                         src="{{onErrorImage(old('logo'),
-                                                        asset('storage/app/public/provider/logo').'/' . old('logo'),
+                                                        asset('storage/provider/logo').'/' . old('logo'),
                                                         asset('assets/admin-module/img/placeholder.png') ,
                                                         'provider/logo/')}}" alt="{{translate('image')}}">
                                                 </div>

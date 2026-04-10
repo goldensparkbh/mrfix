@@ -10,13 +10,13 @@
                  @elseif(isset($fromUser->user) && $fromUser->user->user_type == 'provider-serviceman')
                      src="{{onErrorImage(
                                 $fromUser->user->profile_image,
-                                asset('storage/app/public/serviceman/profile').'/' .$fromUser->user->profile_image,
+                                asset('storage/serviceman/profile').'/' .$fromUser->user->profile_image,
                                 asset('assets/admin-module/img/media/user.png') ,
                                 'serviceman/profile/'
                                 )}}"
                  @else
                      src="{{onErrorImage('null',
-                        asset('storage/app/public/serviceman/profile').'/',
+                        asset('storage/serviceman/profile').'/',
                         asset('assets/admin-module/img/media/user.png') ,
                         'serviceman/profile/')}}"
                  @endif

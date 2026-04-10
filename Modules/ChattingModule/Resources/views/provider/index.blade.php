@@ -96,7 +96,7 @@
                                                     @else
                                                         src="{{onErrorImage(
                                                                 'null',
-                                                                asset('storage/app/public/serviceman/profile').'/',
+                                                                asset('storage/serviceman/profile').'/',
                                                                 asset('assets/admin-module/img/media/user.png') ,
                                                                 'serviceman/profile/')}}"
                                                     @endif
