@@ -1,0 +1,42 @@
+# Deploy to your DigitalOcean droplet on every push to `main`.
+#
+# One-time setup:
+# 1. On the droplet: clone the repo (SSH URL) and ensure `git pull` works as the deploy user.
+# 2. GitHub repo → Settings → Secrets and variables → Actions → add:
+#    DROPLET_HOST      (e.g. 164.x.x.x or admin.mrfixbh.com)
+#    DROPLET_USER      (e.g. root or deploy)
+#    DROPLET_SSH_KEY   (private key that can SSH into the droplet — full PEM including BEGIN/END)
+#    DROPLET_APP_PATH  (absolute path to project root, e.g. /var/www/mrfix)
+#
+# Optional: change `branches: [main]` if you use `master`.
+
+name: Deploy to DigitalOcean
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run deploy commands on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 22
+          script_stop: true
+          script: |
+            set -e
+            cd "${{ secrets.DROPLET_APP_PATH }}"
+            git fetch origin
+            git reset --hard origin/main
+            composer install --no-dev --no-interaction --optimize-autoloader
+            php artisan migrate --force
+            php artisan optimize:clear
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
