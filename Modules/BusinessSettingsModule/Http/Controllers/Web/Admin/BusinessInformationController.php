@@ -18,6 +18,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
@@ -665,7 +666,20 @@ class BusinessInformationController extends Controller
             $zone_ids = Zone::pluck('id')->toArray();
 
             $imagePath = public_path('assets/admin-module/img/settings-notification.png');
-            $image_name = file_uploader('push-notification/', APPLICATION_IMAGE_FORMAT, $imagePath);
+            $image_name = 'def.png';
+            if (is_readable($imagePath)) {
+                $image_name = file_uploader(
+                    'push-notification/',
+                    APPLICATION_IMAGE_FORMAT,
+                    new UploadedFile(
+                        $imagePath,
+                        basename($imagePath),
+                        mime_content_type($imagePath) ?: 'image/png',
+                        null,
+                        true
+                    )
+                );
+            }
 
             $pushNotification = new PushNotification();
             $pushNotification->title = translate('provider_settings_updated');
