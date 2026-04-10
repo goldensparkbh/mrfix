@@ -8,6 +8,9 @@
 
     <div class="card mt-4">
         <div class="p-4 mb-md-3 mx-xl-4 px-md-5">
+            @if(session()->has('error'))
+                <div class="alert alert-danger mb-4">{{ session('error') }}</div>
+            @endif
             <div class="p-4 rounded mb-4 text-center">
                 <h5 class="fw-normal">{{translate('Configure the following setting to run the system properly')}}</h5>
 
@@ -21,8 +24,8 @@
             </div>
 
             <div class="text-center">
-                <a href="{{ env('APP_URL') }}" target="_blank" class="btn btn-secondary px-sm-5">{{translate('Landing Page')}}</a>
-                <a href="{{ env('APP_URL') }}/admin/auth/login" target="_blank" class="btn btn-dark px-sm-5">
+                <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-sm-5">{{translate('Landing Page')}}</a>
+                <a href="{{ url('/admin/auth/login') }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark px-sm-5">
                     {{translate('Admin Panel')}}
                 </a>
             </div>

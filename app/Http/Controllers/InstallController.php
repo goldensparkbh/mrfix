@@ -156,7 +156,19 @@ class InstallController extends Controller
 
         $previousRouteServiceProvier = base_path('app/Providers/RouteServiceProvider.php');
         $newRouteServiceProvier = base_path('app/Providers/RouteServiceProvider.txt');
-        copy($newRouteServiceProvier, $previousRouteServiceProvier);
+        if (! copy($newRouteServiceProvier, $previousRouteServiceProvier)) {
+            session()->flash('error', 'Could not update app/Providers/RouteServiceProvider.php. Allow the web server user to write this file (see installation docs), or copy app/Providers/RouteServiceProvider.txt over RouteServiceProvider.php manually.');
+        } else {
+            if (function_exists('opcache_invalidate')) {
+                @opcache_invalidate($previousRouteServiceProvier, true);
+            }
+            try {
+                Artisan::call('route:clear');
+                Artisan::call('config:clear');
+            } catch (\Throwable $e) {
+                // Avoid blocking install if artisan cache files are missing
+            }
+        }
 
         $modules = ['Auth', 'UserManagement', 'ZoneManagement', 'CategoryManagement', 'PromotionManagement',
             'ServiceManagement', 'ProviderManagement', 'PaymentModule', 'BusinessSettingsModule', 'BookingModule',

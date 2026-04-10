@@ -57,7 +57,7 @@ trait ActivationClass
         $activeStatus = base64_encode(1);
         if(!$this->is_local()) {
             try {
-                $response = Http::post(base64_decode('aHR0cHM6Ly9jaGVjay42YW10ZWNoLmNvbS9hcGkvdjIvcmVnaXN0ZXItZG9tYWlu'), [
+                $httpResponse = Http::post(base64_decode('aHR0cHM6Ly9jaGVjay42YW10ZWNoLmNvbS9hcGkvdjIvcmVnaXN0ZXItZG9tYWlu'), [
                     base64_decode('dXNlcm5hbWU=') => trim($username),
                     base64_decode('cHVyY2hhc2Vfa2V5') => $purchaseKey,
                     base64_decode('c29mdHdhcmVfaWQ=') => base64_decode($softwareId ?? SOFTWARE_ID),
@@ -65,9 +65,13 @@ trait ActivationClass
                     base64_decode('c29mdHdhcmVfdHlwZQ==') => $softwareType,
                     base64_decode('bmFtZQ==') => $name ?? env('ADMIN_NAME', ''),
                     base64_decode('ZW1haWw=') => $identifier ?? base64_decode(env('ADMIN_IDENTIFIER', '')),
-                ])->json();
+                ]);
+                $response = $httpResponse->json();
+                if (! is_array($response)) {
+                    $response = [];
+                }
                 $activeStatus = $response['active'] ?? base64_encode(1);
-                if (!base64_decode($activeStatus) && !empty($response['errors'])) {
+                if (! base64_decode($activeStatus) && ! empty($response['errors'])) {
                     $errors = $response['errors'];
                 }
             } catch (\Exception $exception) {
@@ -116,6 +120,11 @@ trait ActivationClass
         $config = $this->getAddonsConfig();
         $config[$app] = $response;
         $configContents = "<?php return " . var_export($config, true) . ";";
-        file_put_contents(base_path('config/system-addons.php'), $configContents);
+        $path = base_path('config/system-addons.php');
+        if (file_put_contents($path, $configContents) === false) {
+            throw new \RuntimeException(
+                'Cannot write config/system-addons.php. Ensure the web server user can write to the config directory (e.g. chown/chmod).'
+            );
+        }
     }
 }

@@ -47,31 +47,28 @@
     </div>
 </section>
 
-<script type="text/javascript">
-    "use strict";
-
-    $(".showLoder").on('click', function () {
-        $('#loading').fadeIn();
-    })
-</script>
-
-</body>
-
 <script src="{{asset('assets/installation/assets/js/bootstrap.bundle.min.js')}}"></script>
 <script src="{{asset('assets/admin-module/js/jquery-3.6.0.min.js')}}"></script>
 <script src="{{asset('assets/installation/assets/js/script.js')}}"></script>
 <script src="{{asset('assets/admin-module/js/toastr.js')}}"></script>
-
+<script type="text/javascript">
+    "use strict";
+    $(".showLoder").on('click', function () {
+        $('#loading').fadeIn();
+    });
+</script>
 {!! Toastr::message() !!}
 <script>
     @if (isset($errors) && $errors->any())
     @foreach($errors->all() as $error)
-    toastr.error('{{$error}}', Error, {
+    toastr.error('{{$error}}', 'Error', {
         CloseButton: true,
         ProgressBar: true
     });
     @endforeach
     @endif
 </script>
+
+</body>
 
 </html>
